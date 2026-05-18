@@ -6,17 +6,26 @@ import { playText } from '../../lib/audio';
 
 interface FlashcardProps {
   word: Word;
+  onSwipeLeft?: () => void;
+  onSwipeRight?: () => void;
 }
 
-export const Flashcard = ({ word }: FlashcardProps) => {
+export const Flashcard = ({ word, onSwipeLeft, onSwipeRight }: FlashcardProps) => {
   const [isFlipped, setIsFlipped] = useState(false);
 
   return (
-    <div className="w-full max-w-sm mx-auto perspective-1000">
+    <div className="w-full max-w-sm mx-auto perspective-1000 touch-none">
       <motion.div
+        drag="x"
+        dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={0.7}
+        onDragEnd={(_, info) => {
+          if (info.offset.x < -100 && onSwipeLeft) onSwipeLeft();
+          if (info.offset.x > 100 && onSwipeRight) onSwipeRight();
+        }}
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-        className="relative w-full h-96 transition-all duration-500 preserve-3d"
+        className="relative w-full h-96 transition-all duration-500 preserve-3d cursor-grab active:cursor-grabbing"
         onClick={() => setIsFlipped(!isFlipped)}
       >
         {/* Front Side */}

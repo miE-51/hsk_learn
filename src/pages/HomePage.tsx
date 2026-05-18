@@ -62,8 +62,8 @@ export const HomePage = ({ onSelectLevel }: HomePageProps) => {
         ))}
       </div>
 
-      <div className="mt-32 p-10 md:p-20 bg-slate-900 rounded-[4rem] text-white overflow-hidden relative shadow-2xl shadow-slate-900/20">
-        <div className="relative z-10 grid lg:grid-cols-2 gap-20 items-center">
+      <div className="mt-20 md:mt-32 p-8 md:p-20 bg-slate-900 rounded-[2.5rem] md:rounded-[4rem] text-white overflow-hidden relative shadow-2xl shadow-slate-900/20">
+        <div className="relative z-10 grid lg:grid-cols-2 gap-12 md:gap-20 items-center">
           <div>
             <h2 className="text-4xl md:text-5xl font-black mb-10 font-sans tracking-tighter leading-tight">
               Why <span className="text-indigo-400">HSK Myanmar</span>?

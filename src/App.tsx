@@ -23,7 +23,7 @@ export default function App() {
     <div className="min-h-screen bg-white font-sans text-gray-900 selection:bg-blue-100 selection:text-blue-900">
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
       
-      <main className="md:ml-20">
+      <main className="md:ml-24 lg:ml-72 transition-all duration-300">
         <AnimatePresence mode="wait">
           {currentPage === 'home' && (
             <motion.div

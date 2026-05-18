@@ -176,7 +176,7 @@ export const LevelPage = ({ level, onBack }: LevelPageProps) => {
                animate={{ opacity: 1, y: 0 }}
                exit={{ opacity: 0, y: -10 }}
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+              <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                 {paginatedWords.map(word => (
                   <WordCard 
                     key={word.id} 
@@ -185,6 +185,58 @@ export const LevelPage = ({ level, onBack }: LevelPageProps) => {
                     onToggleLearned={() => markAsLearned(word.id, level, info.wordCount)}
                   />
                 ))}
+              </div>
+
+              <div className="hidden lg:block overflow-hidden bg-white rounded-[3rem] border border-slate-100 shadow-sm mb-12">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50/50">
+                      <th className="p-8 text-xs font-black uppercase tracking-widest text-slate-400">Hanzi</th>
+                      <th className="p-8 text-xs font-black uppercase tracking-widest text-slate-400">Pinyin</th>
+                      <th className="p-8 text-xs font-black uppercase tracking-widest text-slate-400">English</th>
+                      <th className="p-8 text-xs font-black uppercase tracking-widest text-indigo-400 font-burmese text-center">Burmese</th>
+                      <th className="p-8 text-xs font-black uppercase tracking-widest text-slate-400 text-center">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-50">
+                    {paginatedWords.map(word => (
+                      <tr key={word.id} className="hover:bg-slate-50/80 transition-colors group">
+                        <td className="p-8">
+                          <div className="flex items-center gap-4">
+                            <span className="text-4xl font-black text-slate-900 leading-none">{word.hanzi}</span>
+                            <button 
+                              onClick={() => playText(word.hanzi)}
+                              className="p-3 bg-indigo-50 text-indigo-600 rounded-xl opacity-0 group-hover:opacity-100 transition-all hover:bg-indigo-100 active:scale-95 shadow-sm"
+                            >
+                              <Volume2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </td>
+                        <td className="p-8">
+                          <span className="text-base font-bold text-indigo-500 font-mono tracking-widest uppercase">{word.pinyin}</span>
+                        </td>
+                        <td className="p-8">
+                          <span className="text-slate-600 font-bold tracking-tight">{word.english}</span>
+                        </td>
+                        <td className="p-8 text-center">
+                          <span className="text-xl font-black text-slate-900 font-burmese">{word.burmese}</span>
+                        </td>
+                        <td className="p-8 text-center">
+                          <button 
+                            onClick={() => markAsLearned(word.id, level, info.wordCount)}
+                            className={`p-4 rounded-[1.25rem] transition-all duration-300 ${
+                              isLearned(word.id)
+                                ? 'bg-emerald-500 text-white shadow-xl shadow-emerald-200'
+                                : 'bg-slate-50 text-slate-300 hover:text-slate-500 hover:bg-slate-100'
+                            }`}
+                          >
+                            <CheckCircle2 className="w-6 h-6" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
 
               {filteredWords.length === 0 ? (
@@ -289,15 +341,22 @@ const TabButton = ({ active, onClick, icon, label }: { active: boolean; onClick:
 const FlashcardSection = ({ words }: { words: Word[] }) => {
   const [index, setIndex] = useState(0);
 
+  const next = () => setIndex(i => (i + 1) % words.length);
+  const prev = () => setIndex(i => (i - 1 + words.length) % words.length);
+
   if (words.length === 0) return <p className="text-center text-gray-400">No words available for practice yet.</p>;
 
   return (
     <div className="flex flex-col items-center">
-      <Flashcard word={words[index]} />
+      <Flashcard 
+        word={words[index]} 
+        onSwipeLeft={next}
+        onSwipeRight={prev}
+      />
       
       <div className="mt-12 flex items-center gap-8">
         <button 
-          onClick={() => setIndex(i => (i - 1 + words.length) % words.length)}
+          onClick={prev}
           className="p-4 bg-white rounded-2xl shadow-sm hover:shadow-md hover:-translate-x-1 transition-all"
         >
           <ArrowLeft className="w-6 h-6 text-gray-400" />
@@ -306,12 +365,13 @@ const FlashcardSection = ({ words }: { words: Word[] }) => {
           {index + 1} <span className="opacity-30">/</span> {words.length}
         </span>
         <button 
-          onClick={() => setIndex(i => (i + 1) % words.length)}
+          onClick={next}
           className="p-4 bg-white rounded-2xl shadow-sm hover:shadow-md hover:translate-x-1 transition-all"
         >
           <ChevronRight className="w-6 h-6 text-gray-900" />
         </button>
       </div>
+      <p className="mt-6 text-xs text-slate-400 font-bold uppercase tracking-widest animate-pulse">Swipe to change card</p>
     </div>
   );
 };
