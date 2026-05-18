@@ -1,0 +1,6 @@
+{
+  "name": "HSK Myanmar Learning Platform",
+  "description": "A production-grade Chinese learning platform for Burmese speakers, featuring HSK 1-5 levels, vocabulary, grammar, flashcards, and audio pronunciation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
