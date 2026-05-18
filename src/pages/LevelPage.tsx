@@ -29,11 +29,18 @@ export const LevelPage = ({ level, onBack }: LevelPageProps) => {
 
   const filteredWords = useMemo(() => {
     let result = allWords.filter(word => {
+      // Safety check for word properties
+      const hanzi = word.hanzi || '';
+      const pinyin = word.pinyin || '';
+      const english = word.english || '';
+      const burmese = word.burmese || '';
+      
+      const query = searchQuery.toLowerCase();
       const matchSearch = 
-        word.hanzi.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        word.pinyin.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        word.english.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        word.burmese.includes(searchQuery);
+        hanzi.toLowerCase().includes(query) ||
+        pinyin.toLowerCase().includes(query) ||
+        english.toLowerCase().includes(query) ||
+        burmese.includes(searchQuery);
       
       const learned = isLearned(word.id);
       const matchFilter = 

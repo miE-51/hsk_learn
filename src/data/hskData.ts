@@ -6,10 +6,14 @@ import hsk2Part1 from './hsk2/part1.json';
 import hsk3Part1 from './hsk3/part1.json';
 import hsk4Part1 from './hsk4/part1.json';
 import hsk4Part2 from './hsk4/part2.json';
+import hsk4Part3 from './hsk4/part3.json';
 import hsk5Part1 from './hsk5/part1.json';
 import hsk5Part2 from './hsk5/part2.json';
 import hsk5Part3 from './hsk5/part3.json';
 import hsk5Part4 from './hsk5/part4.json';
+import hsk5Part5 from './hsk5/part5.json';
+import hsk5Part6 from './hsk5/part6.json';
+import hsk5Part7 from './hsk5/part7.json';
 
 export const LEVEL_INFO: Record<HSKLevel, LevelInfo> = {
   1: {
@@ -57,12 +61,16 @@ const WORDS_BY_LEVEL: Record<HSKLevel, Word[]> = {
   4: [
     ...(hsk4Part1 as unknown as Word[]),
     ...(hsk4Part2 as unknown as Word[]),
+    ...(hsk4Part3 as unknown as Word[]),
   ],
   5: [
     ...(hsk5Part1 as unknown as Word[]),
     ...(hsk5Part2 as unknown as Word[]),
     ...(hsk5Part3 as unknown as Word[]),
     ...(hsk5Part4 as unknown as Word[]),
+    ...(hsk5Part5 as unknown as Word[]),
+    ...(hsk5Part6 as unknown as Word[]),
+    ...(hsk5Part7 as unknown as Word[]),
   ],
 };
 
